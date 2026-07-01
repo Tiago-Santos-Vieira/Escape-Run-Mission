@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Completed</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Canvas Confetti for the prize animation -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Google Fonts: 'Share Tech Mono' for a hacker/terminal vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #050505; /* Deep black/gray */
+            color: #22c55e; /* Hacker green */
+            overflow-x: hidden;
+        }
+
+        /* Typewriter text effect */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Staggered delays for the text */
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 1.5s; }
+        .delay-3 { animation-delay: 2.5s; }
+        .delay-4 { animation-delay: 4.0s; }
+        .delay-5 { animation-delay: 5.0s; }
+
+        /* Gift shake animation */
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg) scale(1.1); }
+            50% { transform: rotate(10deg) scale(1.1); }
+            75% { transform: rotate(-10deg) scale(1.1); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .shake-animation {
+            animation: shake 0.4s infinite;
+        }
+
+        /* Prize reveal animation */
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+            70% { transform: scale(1.1) translateY(-10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .prize-pop {
+            animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Pulsing glow for the gift */
+        .glow {
+            filter: drop-shadow(0 0 15px rgba(234, 179, 8, 0.6));
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            from { filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.4)); }
+            to { filter: drop-shadow(0 0 25px rgba(234, 179, 8, 0.8)); transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]">
+
+    <main class="w-full max-w-md mx-auto text-center z-10">
+        
+        <!-- Top secret icon -->
+        <div class="mb-6 fade-in flex justify-center">
+            <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+        </div>
+
+        <!-- Mission Messages -->
+        <div class="space-y-4 mb-12 text-lg md:text-xl tracking-wide">
+            <p class="fade-in delay-1">Congratulations.</p>
+            <p class="fade-in delay-2">You recovered the stolen files.</p>
+            <p class="fade-in delay-3">The hacker was... <br><span class="text-red-500 font-bold text-2xl uppercase tracking-widest mt-2 block animate-pulse">Michael Carter</span></p>
+            <p class="fade-in delay-4 text-cyan-400">The Cambridge Exam has been saved.</p>
+            <p class="fade-in delay-5 font-bold text-white text-2xl mt-4 border-y border-green-500 py-2">MISSION COMPLETED.</p>
+        </div>
+
+        <!-- Interactive Gift Section -->
+        <div id="reward-section" class="fade-in" style="animation-delay: 6s; opacity: 0;">
+            <p class="text-gray-400 text-sm mb-4">Tap the present to claim your reward</p>
+            
+            <button id="gift-btn" class="focus:outline-none transition-transform hover:scale-110 active:scale-95">
+                <svg class="w-24 h-24 mx-auto text-yellow-400 glow" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 11h-4V8c0-1.654-1.346-3-3-3h-2c-1.654 0-3 1.346-3 3v3H4c-1.103 0-2 .897-2 2v2c0 1.103.897 2 2 2h1v5c0 1.103.897 2 2 2h10c1.103 0 2-.897 2-2v-5h1c1.103 0 2-.897 2-2v-2c0-1.103-.897-2-2-2zM10 8c0-.551.448-1 1-1h2c.551 0 1 .449 1 1v3h-4V8zm-6 5h16v2H4v-2zm13 9H7v-5h10v5z"></path>
+                    <path d="M11 15h2v7h-2z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Hidden Prize Reveal Section -->
+        <div id="prize-section" class="hidden mt-8">
+            <div class="bg-white rounded-2xl p-6 shadow-[0_0_40px_rgba(255,255,255,0.2)] text-gray-900 border-4 border-yellow-400">
+                <div class="text-6xl mb-4 animate-bounce">🍦</div>
+                <h2 class="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-yellow-500 mb-2">
+                    YOUR PRIZE IS AN ICE CREAM!
+                </h2>
+                <p class="text-sm text-gray-500 font-sans font-bold mt-2 uppercase">Show this screen to your teacher</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const giftBtn = document.getElementById('gift-btn');
+            const rewardSection = document.getElementById('reward-section');
+            const prizeSection = document.getElementById('prize-section');
+
+            giftBtn.addEventListener('click', () => {
+                // 1. Start shake animation
+                giftBtn.classList.remove('glow');
+                giftBtn.classList.add('shake-animation');
+
+                // 2. Wait for 1 second of shaking, then reveal
+                setTimeout(() => {
+                    // Hide gift
+                    rewardSection.classList.add('hidden');
+                    
+                    // Show prize with pop animation
+                    prizeSection.classList.remove('hidden');
+                    prizeSection.classList.add('prize-pop');
+
+                    // 3. Trigger Confetti
+                    triggerConfetti();
+                }, 1000);
+            });
+
+            function triggerConfetti() {
+                var duration = 3 * 1000;
+                var animationEnd = Date.now() + duration;
+                var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+                function randomInRange(min, max) {
+                    return Math.random() * (max - min) + min;
+                }
+
+                var interval = setInterval(function() {
+                    var timeLeft = animationEnd - Date.now();
+
+                    if (timeLeft <= 0) {
+                        return clearInterval(interval);
+                    }
+
+                    var particleCount = 50 * (timeLeft / duration);
+                    
+                    // Since particles fall down, start a bit higher than random
+                    confetti(Object.assign({}, defaults, { 
+                        particleCount,
+                        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+                    }));
+                    confetti(Object.assign({}, defaults, { 
+                        particleCount,
+                        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+                    }));
+                }, 250);
+            }
+        });
+    </script>
+</body>
+</html>
